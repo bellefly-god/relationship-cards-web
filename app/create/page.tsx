@@ -28,7 +28,7 @@ export default function CreatePage() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             name: "创建关系卡片",
-            url: "https://relationship-cards.vercel.app/create",
+            url: "https://relationship-cards-web.vercel.app/create",
             description: "选择关系、写下问题、实时预览并发布一张关系话题卡。",
             inLanguage: "zh-CN",
           },

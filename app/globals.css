@@ -334,7 +334,7 @@ ol {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
-  color: var(--text-disabled);
+  color: var(--text-secondary);
   font-size: 12px;
   min-width: 156px;
   transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
@@ -384,15 +384,15 @@ ol {
 }
 
 .btn-primary {
-  background: var(--brand);
+  background: #bb573c;
   color: var(--text-inverse);
   box-shadow: 0 1px 2px rgba(157, 71, 58, 0.18);
 }
 .btn-primary:hover:not(:disabled) {
-  background: var(--brand-hover);
+  background: #ad4e35;
 }
 .btn-primary:active:not(:disabled) {
-  background: var(--brand-active);
+  background: #9c442d;
 }
 
 .btn-secondary {
@@ -552,7 +552,7 @@ button.tag {
 }
 .field-hint {
   font-size: 11px;
-  color: var(--text-disabled);
+  color: var(--text-secondary);
 }
 .field-error {
   font-size: 12px;
@@ -1731,9 +1731,9 @@ th {
 }
 .footer-note {
   margin-top: 16px;
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.7;
-  color: var(--text-disabled);
+  color: var(--text-secondary);
   max-width: 60em;
 }
 
@@ -1795,6 +1795,17 @@ th {
   cursor: pointer;
   margin-top: 8px;
   list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.more-relations summary::before {
+  content: "+";
+  font-size: 13px;
+  line-height: 1;
+}
+.more-relations[open] summary::before {
+  content: "−";
 }
 .more-relations summary::-webkit-details-marker {
   display: none;

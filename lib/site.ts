@@ -4,7 +4,7 @@ export const SITE = {
   tagline: "抽一张卡，靠近一点点。",
   description:
     "关系互动卡是一个免费的中文关系话题卡工具：抽取、创建并分享相处话题，和伴侣、朋友、家人轮流回答，为平常的一天多留一点温度。",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://relationship-cards.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://relationship-cards-web.vercel.app",
   locale: "zh_CN",
   lang: "zh-CN",
   author: "关系互动卡编辑部",

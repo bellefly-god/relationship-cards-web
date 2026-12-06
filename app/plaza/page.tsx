@@ -87,10 +87,10 @@ export default async function PlazaPage({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             name: "卡片广场",
-            url: "https://relationship-cards.vercel.app/plaza",
+            url: "https://relationship-cards-web.vercel.app/plaza",
             description: "21 张公开关系话题卡，覆盖 15 种关系与 6 种互动类型。",
             inLanguage: "zh-CN",
-            isPartOf: { "@id": "https://relationship-cards.vercel.app/#website" },
+            isPartOf: { "@id": "https://relationship-cards-web.vercel.app/#website" },
           },
         ]}
       />

@@ -378,4 +378,4 @@ export const COVER_ALT: Record<string, string> = {
 
 export const coverSrc = (cover: string) => `/images/${cover}.webp`;
 export const coverSrcSet = (cover: string) =>
-  `/images/${cover}-600.webp 600w, /images/${cover}.webp 1200w`;
+  `/images/${cover}-600.webp 600w, /images/${cover}-960.webp 960w, /images/${cover}.webp 1200w`;

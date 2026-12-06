@@ -18,7 +18,7 @@ export function SiteHeader() {
   return (
     <header className="header">
       <div className="container header-inner">
-        <Link href="/" className="brand" aria-label="关系互动卡 · 返回首页">
+        <Link href="/" className="brand">
           <span className="brand-mark">
             <Icon name="gacha" size={20} />
           </span>

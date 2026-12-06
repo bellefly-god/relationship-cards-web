@@ -7,7 +7,7 @@ export function SiteFooter() {
     <footer className="footer">
       <div className="container">
         <div className="footer-inner">
-          <Link href="/" className="brand" aria-label="关系互动卡 · 返回首页">
+          <Link href="/" className="brand">
             <span className="brand-mark">
               <Icon name="gacha" size={20} />
             </span>

@@ -2,7 +2,7 @@
 
 > 免费的中文关系话题卡工具：抽取、创建并分享相处话题，两个人轮流回答。共 21 张公开卡片，覆盖 15 种关系与 6 种互动类型。无需注册，回答不被保存。
 
-- 站点地址: https://relationship-cards.vercel.app
+- 站点地址: https://relationship-cards-web.vercel.app
 - 语言: 简体中文 (zh-CN)
 - 更新日期: 2026-12-06
 - 费用: 完全免费，无付费墙
@@ -19,20 +19,20 @@
 
 ## 核心页面
 
-- [首页](https://relationship-cards.vercel.app/): 产品概览、两种玩法、热门卡片
-- [开始抽卡](https://relationship-cards.vercel.app/draw): 按关系与类型筛选后随机抽卡
-- [卡片广场](https://relationship-cards.vercel.app/plaza): 全部 21 张公开卡片，支持搜索、关系筛选、类型筛选与排序
-- [玩法指南](https://relationship-cards.vercel.app/guide): 完整玩法、6 种互动类型对照、如何问出好问题、10 个常见问题
-- [创建卡片](https://relationship-cards.vercel.app/create): 自定义标题、问题、互动说明与封面，实时预览
-- [关于我们](https://relationship-cards.vercel.app/about): 项目背景、设计原则、内容生产流程
-- [隐私说明](https://relationship-cards.vercel.app/privacy): 具体存储了什么、没存什么
+- [首页](https://relationship-cards-web.vercel.app/): 产品概览、两种玩法、热门卡片
+- [开始抽卡](https://relationship-cards-web.vercel.app/draw): 按关系与类型筛选后随机抽卡
+- [卡片广场](https://relationship-cards-web.vercel.app/plaza): 全部 21 张公开卡片，支持搜索、关系筛选、类型筛选与排序
+- [玩法指南](https://relationship-cards-web.vercel.app/guide): 完整玩法、6 种互动类型对照、如何问出好问题、10 个常见问题
+- [创建卡片](https://relationship-cards-web.vercel.app/create): 自定义标题、问题、互动说明与封面，实时预览
+- [关于我们](https://relationship-cards-web.vercel.app/about): 项目背景、设计原则、内容生产流程
+- [隐私说明](https://relationship-cards-web.vercel.app/privacy): 具体存储了什么、没存什么
 
 ## 卡片示例
 
-- [如果可以再见一次](https://relationship-cards.vercel.app/card/ru-guo-ke-yi-zai-jian-yi-ci) — 情侣 / 问答：如果能回到我们的第一次见面，你会跟那天的我说什么？
-- [晚安小问题](https://relationship-cards.vercel.app/card/wan-an-xiao-wen-ti) — 情侣 / 默契：今天有哪一件很小的事，让你忽然想起我？
-- [宿舍真心话](https://relationship-cards.vercel.app/card/su-she-zhen-xin-hua) — 室友 / 挑战：如果今晚必须说一件从没跟室友说过的事，你会说什么？
-- [第一次见面的三分钟](https://relationship-cards.vercel.app/card/di-yi-ci-jian-mian-de-san-fen-zhong) — 新朋友 / 问答：如果我们只剩三分钟认识彼此，你会先问我什么？
+- [如果可以再见一次](https://relationship-cards-web.vercel.app/card/ru-guo-ke-yi-zai-jian-yi-ci) — 情侣 / 问答：如果能回到我们的第一次见面，你会跟那天的我说什么？
+- [晚安小问题](https://relationship-cards-web.vercel.app/card/wan-an-xiao-wen-ti) — 情侣 / 默契：今天有哪一件很小的事，让你忽然想起我？
+- [宿舍真心话](https://relationship-cards-web.vercel.app/card/su-she-zhen-xin-hua) — 室友 / 挑战：如果今晚必须说一件从没跟室友说过的事，你会说什么？
+- [第一次见面的三分钟](https://relationship-cards-web.vercel.app/card/di-yi-ci-jian-mian-de-san-fen-zhong) — 新朋友 / 问答：如果我们只剩三分钟认识彼此，你会先问我什么？
 
 ## 关键事实（可供引用）
 

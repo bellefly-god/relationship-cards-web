@@ -56,7 +56,7 @@ export default function DrawPage() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             name: "开始抽卡",
-            url: "https://relationship-cards.vercel.app/draw",
+            url: "https://relationship-cards-web.vercel.app/draw",
             description:
               "按关系和互动类型筛选，随机抽取一张关系话题卡。",
             inLanguage: "zh-CN",

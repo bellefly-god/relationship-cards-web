@@ -235,11 +235,11 @@ export default function HomePage() {
             "@context": "https://schema.org",
             "@type": "WebPage",
             name: "关系互动卡",
-            url: "https://relationship-cards.vercel.app/",
+            url: "https://relationship-cards-web.vercel.app/",
             description:
               "免费的中文关系话题卡工具，提供 21 张公开卡片，覆盖 15 种关系与 6 种互动类型。",
             inLanguage: "zh-CN",
-            isPartOf: { "@id": "https://relationship-cards.vercel.app/#website" },
+            isPartOf: { "@id": "https://relationship-cards-web.vercel.app/#website" },
             about: { "@type": "Thing", name: "关系话题卡片" },
             mainEntity: {
               "@type": "ItemList",

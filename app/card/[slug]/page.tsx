@@ -90,7 +90,7 @@ export default async function CardPage({ params }: Params) {
             <div className="detail-art">
               <img
                 src={coverSrc(card.cover)}
-                srcSet={`/images/${card.cover}-600.webp 600w, /images/${card.cover}.webp 1200w`}
+                srcSet={`/images/${card.cover}-600.webp 600w, /images/${card.cover}-960.webp 960w, /images/${card.cover}.webp 1200w`}
                 sizes="(max-width: 700px) 92vw, 560px"
                 width={1200}
                 height={800}
