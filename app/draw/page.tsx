@@ -16,6 +16,7 @@ export const metadata: Metadata = buildMetadata({
 export default function DrawPage() {
   return (
     <>
+      <link rel="preload" as="image" href="/images/machine.webp" fetchPriority="high" />
       <DrawClient />
 
       <div className="container">

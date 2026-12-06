@@ -34,6 +34,14 @@ export default function HomePage() {
 
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        href="/images/lakeside.webp"
+        imageSrcSet="/images/lakeside-900.webp 900w, /images/lakeside-1200.webp 1200w, /images/lakeside.webp 1800w"
+        imageSizes="(max-width: 700px) 92vw, 720px"
+        fetchPriority="high"
+      />
       <div className="container">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
@@ -60,7 +68,7 @@ export default function HomePage() {
           <div className="hero-art">
             <img
               src="/images/lakeside.webp"
-              srcSet="/images/lakeside-900.webp 900w, /images/lakeside.webp 1800w"
+              srcSet="/images/lakeside-900.webp 900w, /images/lakeside-1200.webp 1200w, /images/lakeside.webp 1800w"
               sizes="(max-width: 700px) 92vw, 720px"
               width={1800}
               height={1012}
