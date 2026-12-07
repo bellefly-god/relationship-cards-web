@@ -1,5 +1,6 @@
 import type { ActivityId, RelationshipId } from "./relationships";
 import extraCards from "../data/cards-import.json";
+import chainCards from "../data/cards-chains.json";
 
 export type Card = {
   slug: string;
@@ -17,6 +18,12 @@ export type Card = {
   date: string;
   scene: string;
   visibility?: "public" | "private";
+  /** 用户上传的封面（压缩后的 dataURL），优先于程序化封面 */
+  coverUrl?: string;
+  /** 所属追问系列 */
+  chain?: string;
+  /** 在系列中的次序，从 1 开始 */
+  chainStep?: number;
 };
 
 const BASE_CARDS: Card[] = [
@@ -358,7 +365,16 @@ const BASE_CARDS: Card[] = [
   },
 ];
 
-export const CARDS: Card[] = [...BASE_CARDS, ...(extraCards as Card[])];
+export const CARDS: Card[] = [
+  ...BASE_CARDS,
+  ...(extraCards as Card[]),
+  ...(chainCards as Card[]),
+];
+
+/** 某一追问系列的全部卡片，按系列顺序 */
+export function chainCardsOf(steps: string[]): Card[] {
+  return steps.map((slug) => CARDS.find((c) => c.slug === slug)).filter(Boolean) as Card[];
+}
 
 export const cardBySlug = (slug: string) => CARDS.find((c) => c.slug === slug);
 
@@ -370,15 +386,4 @@ export const latestCards = [...CARDS].sort((a, b) => (a.date < b.date ? 1 : -1))
 
 export const PAGE_SIZE = 12;
 
-export const COVER_ALT: Record<string, string> = {
-  qna: "水彩插画：两个人在樱花树下笑着对望",
-  bond: "水彩插画：窗边的猫与暖灯，安静的夜晚",
-  challenge: "水彩插画：亮着串灯的木质房间",
-  memory: "水彩插画：春天里并肩走着的两个人",
-  expression: "水彩插画：书桌、纸笔与一束光",
-  choice: "水彩插画：餐桌上的一顿饭",
-};
 
-export const coverSrc = (cover: string) => `/images/${cover}.webp`;
-export const coverSrcSet = (cover: string) =>
-  `/images/${cover}-600.webp 600w, /images/${cover}-960.webp 960w, /images/${cover}.webp 1200w`;

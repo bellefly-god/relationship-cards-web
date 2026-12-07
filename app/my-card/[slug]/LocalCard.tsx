@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
+import { CardCover } from "@/components/CardCover";
 import { CardActions } from "@/app/card/[slug]/CardActions";
-import { coverSrc, COVER_ALT, type Card } from "@/lib/cards";
+import type { Card } from "@/lib/cards";
 import { activityMap, relationshipMap, TINT_CLASS } from "@/lib/relationships";
 import { store } from "@/lib/storage";
 
@@ -73,13 +74,12 @@ export function LocalCard({ slug }: { slug: string }) {
           </div>
 
           <div className="detail-art">
-            <img
-              src={coverSrc(card.cover)}
-              width={1200}
-              height={800}
-              alt={`${card.title} 封面。${COVER_ALT[card.cover] ?? ""}`}
-              fetchPriority="high"
-              decoding="sync"
+            <CardCover
+              card={card}
+              relationship={card.relationship}
+              activity={card.activity}
+              relName={rel.name}
+              priority
             />
           </div>
 

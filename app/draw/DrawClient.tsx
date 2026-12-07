@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/Icon";
-import { CARDS, coverSrc, type Card } from "@/lib/cards";
+import { CardCover } from "@/components/CardCover";
+import { CARDS, type Card } from "@/lib/cards";
 import {
   ACTIVITIES,
   RELATIONSHIPS,
+  relationshipMap,
   type ActivityId,
   type RelationshipId,
 } from "@/lib/relationships";
@@ -250,12 +252,11 @@ export function DrawClient() {
           />
           {picked && (
             <div className={`pop-card ${phase === "popping" ? "is-out" : ""}`}>
-              <img
-                src={coverSrc(picked.cover)}
-                width={1200}
-                height={800}
-                alt=""
-                aria-hidden="true"
+              <CardCover
+                card={picked}
+                relationship={picked.relationship}
+                activity={picked.activity}
+                relName={relationshipMap[picked.relationship].name}
               />
             </div>
           )}

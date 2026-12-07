@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/Icon";
-import { CARDS, coverSrc, type Card } from "@/lib/cards";
+import { CardCover } from "@/components/CardCover";
+import { CARDS, type Card } from "@/lib/cards";
 import { activityMap, relationshipMap, TINT_CLASS } from "@/lib/relationships";
 import { store } from "@/lib/storage";
 
@@ -123,12 +124,12 @@ export function DuoClient() {
               <article className="duo-card panel">
                 <span className="eyebrow">TOGETHER / ROUND 1</span>
                 <div className="detail-art">
-                  <img
-                    src={coverSrc(card.cover)}
-                    width={1200}
-                    height={800}
-                    alt={`${card.title} 卡片封面`}
-                    fetchPriority="high"
+                  <CardCover
+                    card={card}
+                    relationship={card.relationship}
+                    activity={card.activity}
+                    relName={rel.name}
+                    priority
                   />
                 </div>
                 <div className="tag-row">

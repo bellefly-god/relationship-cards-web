@@ -2,16 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CardActions } from "./CardActions";
+import { CardCover } from "@/components/CardCover";
+import { ChainNext } from "@/components/ChainNext";
 import { CardTile } from "@/components/CardTile";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import {
-  CARDS,
-  cardBySlug,
-  coverSrc,
-  COVER_ALT,
-} from "@/lib/cards";
+import { CARDS, cardBySlug } from "@/lib/cards";
 import { activityMap, relationshipMap, TINT_CLASS } from "@/lib/relationships";
+import { chainOf, chainSiblingSlugs } from "@/lib/chains";
 import { buildMetadata, breadcrumbJsonLd, creativeWorkJsonLd } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -58,6 +56,22 @@ export default async function CardPage({ params }: Params) {
   const fallback = CARDS.filter((c) => c.slug !== card.slug).slice(0, 3);
   const suggestions = related.length >= 2 ? related : fallback;
 
+  const chainInfo = chainOf(card);
+  const chainSteps = chainInfo
+    ? chainSiblingSlugs(card)
+        .map((slug) => {
+          const c = cardBySlug(slug);
+          if (!c) return null;
+          return {
+            slug: c.slug,
+            title: c.title,
+            summary: c.summary,
+            step: chainInfo.chain.steps.indexOf(c.slug) + 1,
+          };
+        })
+        .filter(Boolean) as { slug: string; title: string; summary: string; step: number }[]
+    : [];
+
   return (
     <>
       <div className="container">
@@ -88,15 +102,12 @@ export default async function CardPage({ params }: Params) {
             </div>
 
             <div className="detail-art">
-              <img
-                src={coverSrc(card.cover)}
-                srcSet={`/images/${card.cover}-600.webp 600w, /images/${card.cover}-960.webp 960w, /images/${card.cover}.webp 1200w`}
-                sizes="(max-width: 700px) 92vw, 560px"
-                width={1200}
-                height={800}
-                alt={`${card.title} 封面。${COVER_ALT[card.cover] ?? ""}`}
-                fetchPriority="high"
-                decoding="sync"
+              <CardCover
+                card={card}
+                relationship={card.relationship}
+                activity={card.activity}
+                relName={rel.name}
+                priority
               />
             </div>
 
@@ -133,6 +144,16 @@ export default async function CardPage({ params }: Params) {
 
           <CardActions slug={card.slug} title={card.title} />
         </div>
+
+        {chainInfo && chainSteps.length > 0 && (
+          <ChainNext
+            chainId={chainInfo.chain.id}
+            chainName={chainInfo.chain.name}
+            currentStep={chainInfo.index + 1}
+            total={chainInfo.total}
+            siblings={chainSteps}
+          />
+        )}
 
         <section className="section" aria-labelledby="how-to-use" style={{ maxWidth: 820, marginInline: "auto" }}>
           <h2 id="how-to-use" style={{ fontSize: 24, marginBottom: 10 }}>

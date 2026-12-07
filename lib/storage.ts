@@ -38,13 +38,15 @@ function read<T>(key: string, fallback: T): T {
   }
 }
 
-function write<T>(key: string, value: T) {
-  if (typeof window === "undefined") return;
+function write<T>(key: string, value: T): boolean {
+  if (typeof window === "undefined") return false;
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
     window.dispatchEvent(new CustomEvent("rc:storage", { detail: { key } }));
+    return true;
   } catch {
-    /* quota or private mode: fail silently */
+    // 配额写满或隐私模式：交给调用方提示用户
+    return false;
   }
 }
 

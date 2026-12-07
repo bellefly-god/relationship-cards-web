@@ -74,7 +74,7 @@ ok("18 种关系均有卡片", empty.length === 0, empty.length ? "空: " + empt
 const sm = await page.request.get(BASE + "/sitemap.xml");
 const xml = await sm.text();
 const locs = (xml.match(/<loc>/g) || []).length;
-ok("sitemap 收录卡片页", locs >= 199, `${locs} 个 URL`);
+ok("sitemap 收录卡片页", locs >= 217, `${locs} 个 URL`);
 
 // 7. 随机抽 6 张新卡检查标题/追问非空
 const sample = ["jia-li-de-mo-ren-she-zhi","kan-cuo-de-di-yi-yan","lv-tu-jie-yi","shang-chang-qian-de-chen-mo","mei-ji-chu-de-na-feng","dian-ti-li-de-san-shi-miao"];
@@ -87,6 +87,32 @@ for (const s of sample) {
   if (!h1 || body.length < 600) bad.push(s + ":thin");
 }
 ok("抽样新卡可访问", bad.length === 0, bad.join(" ") || `${sample.length} 张正常`);
+
+// 8. 追问系列：列表页、系列页、详情页推荐
+await page.goto(BASE + "/chains", { waitUntil: "networkidle" });
+const chainCards = await page.locator(".chain-card").count();
+ok("系列列表页 6 组", chainCards === 6, `${chainCards} 组`);
+
+await page.goto(BASE + "/chain/mood", { waitUntil: "networkidle" });
+const moodItems = await page.locator(".chain-item").count();
+ok("系列详情页 3 张", moodItems === 3, `${moodItems} 张`);
+
+await page.goto(BASE + "/card/jin-tian-de-tian-qi", { waitUntil: "networkidle" });
+await page.waitForTimeout(400);
+const chainBlock = await page.locator(".chain-block").count();
+const nextTitle = await page.locator(".chain-next h3").innerText().catch(() => "");
+ok("卡片页出现系列追问", chainBlock === 1 && nextTitle.length > 0, nextTitle);
+
+// 9. 封面：关系图按关系不同、且不是图片
+const coverSvg = await page.locator(".detail-art svg").count();
+const coverMark = await page.locator(".detail-art svg [aria-label]").count();
+ok("详情页封面为关系图 SVG", coverSvg === 1, coverSvg ? "已渲染" : "未渲染");
+
+await page.goto(BASE + "/plaza", { waitUntil: "networkidle" });
+await page.waitForTimeout(400);
+const tileSvgs = await page.locator(".card-tile .card-cover svg").count();
+const tileImgs = await page.locator(".card-tile .card-cover img").count();
+ok("广场封面为内联 SVG", tileSvgs > 0 && tileImgs === 0, `svg ${tileSvgs} / img ${tileImgs}`);
 
 ok("无 JS 错误", errors.length === 0, errors.slice(0, 2).join(" | "));
 await browser.close();

@@ -34,6 +34,7 @@ export const NAV = [
 export const FOOTER_LINKS = [
   { href: "/draw", label: "开始抽卡" },
   { href: "/plaza", label: "卡片广场" },
+  { href: "/chains", label: "追问系列" },
   { href: "/guide", label: "玩法指南" },
   { href: "/about", label: "关于我们" },
 ] as const;

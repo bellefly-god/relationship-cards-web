@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
-import { CARDS, coverSrc, type Card } from "@/lib/cards";
+import { CardCover } from "@/components/CardCover";
+import { CARDS, type Card } from "@/lib/cards";
+import { relationshipMap } from "@/lib/relationships";
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -53,12 +55,12 @@ export function InviteClient() {
 
         <div className="detail-card" style={{ alignItems: "center", textAlign: "center" }}>
           <div className="detail-art" style={{ width: "100%" }}>
-            <img
-              src={coverSrc(card.cover)}
-              width={1200}
-              height={800}
-              alt={`${card.title} 卡片封面`}
-              fetchPriority="high"
+            <CardCover
+              card={card}
+              relationship={card.relationship}
+              activity={card.activity}
+              relName={relationshipMap[card.relationship].name}
+              priority
             />
           </div>
           <span className="eyebrow">本次要聊的卡片</span>

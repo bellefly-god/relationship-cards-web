@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/Icon";
-import { coverSrc, type Card } from "@/lib/cards";
+import { CardCover } from "@/components/CardCover";
+import { fileToCover } from "@/lib/imageUpload";
+import type { Card } from "@/lib/cards";
 import {
   ACTIVITIES,
   RELATIONSHIPS,
@@ -14,22 +16,13 @@ import {
 } from "@/lib/relationships";
 import { store } from "@/lib/storage";
 
-const COVERS = [
-  { id: "qna", name: "樱花 · 问答系列" },
-  { id: "bond", name: "湖畔 · 默契系列" },
-  { id: "challenge", name: "暖灯 · 真心系列" },
-  { id: "memory", name: "春日 · 回忆系列" },
-  { id: "expression", name: "书桌 · 表达系列" },
-  { id: "choice", name: "餐桌 · 选择系列" },
-];
-
 type FormState = {
   relationship: RelationshipId;
   activity: ActivityId;
   title: string;
   question: string;
   instruction: string;
-  cover: string;
+  coverUrl?: string;
   visibility: "private" | "public";
 };
 
@@ -39,7 +32,7 @@ const EMPTY: FormState = {
   title: "",
   question: "",
   instruction: "",
-  cover: "qna",
+  coverUrl: undefined,
   visibility: "public",
 };
 
@@ -53,6 +46,8 @@ export function CreateClient() {
   const [published, setPublished] = useState<Card | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
+  const [coverError, setCoverError] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
 
   const rel = RELATIONSHIPS.find((r) => r.id === form.relationship)!;
   const act = ACTIVITIES.find((a) => a.id === form.activity)!;
@@ -62,13 +57,22 @@ export function CreateClient() {
 
   const previewCard = useMemo(
     () => ({
+      slug: "preview-card",
+      number: "001",
       title: form.title.trim() || "你的卡片标题",
+      summary: "",
       question: form.question.trim() || "填写左侧表单后，内容会在这里出现。",
+      followUp: "",
       instruction:
         form.instruction.trim() || "不用提前想好答案：听完对方再交换。",
-      cover: form.cover,
-      rel,
-      act,
+      relationship: form.relationship,
+      activity: form.activity,
+      author: "",
+      likes: 0,
+      cover: form.activity,
+      date: "",
+      scene: "",
+      coverUrl: form.coverUrl,
     }),
     [form, rel, act],
   );
@@ -86,7 +90,7 @@ export function CreateClient() {
       title: existing.title,
       question: existing.question,
       instruction: existing.instruction,
-      cover: existing.cover,
+      coverUrl: existing.coverUrl,
       visibility: existing.visibility ?? "public",
     });
   }, [editSlug]);
@@ -109,6 +113,22 @@ export function CreateClient() {
   function set<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((f) => ({ ...f, [key]: value }));
     setErrors((e) => ({ ...e, [key]: "" }));
+  }
+
+  async function pickCover(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setUploading(true);
+    setCoverError(null);
+    const res = await fileToCover(file);
+    setUploading(false);
+    if (!res.ok) {
+      setCoverError(res.error);
+      return;
+    }
+    set("coverUrl", res.dataUrl);
+    setToast("封面已更新");
   }
 
   function validate() {
@@ -137,7 +157,8 @@ export function CreateClient() {
       activity: form.activity,
       author: store.getProfile().name || "我",
       likes: 0,
-      cover: form.cover,
+      cover: form.activity,
+      coverUrl: form.coverUrl,
       date: today,
       scene: `适合${rel.name}之间的一次${act.name}。`,
       visibility: form.visibility,
@@ -151,8 +172,8 @@ export function CreateClient() {
     }
     const card = buildCard();
     const drafts = store.getDrafts();
-    store.setDrafts([{ ...card, slug: card.slug }, ...drafts].slice(0, 20));
-    setToast("草稿已保存到「我的卡片」");
+    const ok = store.setDrafts([card, ...drafts].slice(0, 20));
+    setToast(ok ? "草稿已保存到「我的卡片」" : "本机存储空间不足，草稿没存下");
   }
 
   function publish() {
@@ -162,13 +183,20 @@ export function CreateClient() {
     }
     const card = buildCard();
     const list = store.getPublished();
+    const ok = editing
+      ? store.setPublished(
+          list.map((c) => (c.slug === editing ? { ...card, slug: editing } : c)),
+        )
+      : store.setPublished([card, ...list]);
+
+    if (!ok) {
+      setToast("本机存储空间不足：换一张小一点的封面，或先删掉几张旧卡片");
+      return;
+    }
     if (editing) {
-      const updated = list.map((c) => (c.slug === editing ? { ...card, slug: editing } : c));
-      store.setPublished(updated);
       store.setDrafts(store.getDrafts().filter((c) => c.slug !== editing));
       setPublished({ ...card, slug: editing });
     } else {
-      store.setPublished([card, ...list]);
       setPublished(card);
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -333,21 +361,52 @@ export function CreateClient() {
             </div>
 
             <div className="field">
-              <label className="field-label" htmlFor="f-cover">
-                图案风格
-              </label>
-              <select
-                id="f-cover"
-                className="select"
-                value={form.cover}
-                onChange={(e) => set("cover", e.target.value)}
-              >
-                {COVERS.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
+              <span className="field-label">封面</span>
+              <div className="cover-picker">
+                <div className="cover-picker-thumb">
+                  <CardCover
+                    card={previewCard}
+                    relationship={form.relationship}
+                    activity={form.activity}
+                    relName={rel.name}
+                  />
+                </div>
+                <div className="cover-picker-body">
+                  <p className="field-hint" style={{ marginTop: 0 }}>
+                    {form.coverUrl
+                      ? "正在使用你上传的图片。"
+                      : `默认封面按「${rel.name}」自动生成人物关系图，每张卡都不一样。`}
+                  </p>
+                  <div className="cover-picker-actions">
+                    <label className="btn btn-outline btn-sm" htmlFor="f-cover-file">
+                      <Icon name="plus" size={14} />
+                      {uploading ? "处理中…" : form.coverUrl ? "换一张" : "上传封面"}
+                    </label>
+                    <input
+                      id="f-cover-file"
+                      type="file"
+                      accept="image/*"
+                      className="sr-only"
+                      onChange={pickCover}
+                      disabled={uploading}
+                    />
+                    {form.coverUrl && (
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => {
+                          set("coverUrl", undefined);
+                          setCoverError(null);
+                        }}
+                      >
+                        恢复默认
+                      </button>
+                    )}
+                  </div>
+                  <span className="field-hint">JPG / PNG / WebP，8MB 以内，会自动裁成 3:2。</span>
+                  {coverError && <span className="field-error">{coverError}</span>}
+                </div>
+              </div>
             </div>
 
             <div className="field">
@@ -399,13 +458,11 @@ export function CreateClient() {
                 <span className="detail-no">CARD / 001</span>
               </div>
               <div className="detail-art">
-                <img
-                  src={coverSrc(previewCard.cover)}
-                  width={1200}
-                  height={800}
-                  alt="卡片封面预览"
-                  loading="lazy"
-                  decoding="async"
+                <CardCover
+                  card={previewCard}
+                  relationship={form.relationship}
+                  activity={form.activity}
+                  relName={rel.name}
                 />
               </div>
               <span className="eyebrow">A QUESTION FOR TWO · 给彼此的问题</span>
@@ -472,7 +529,12 @@ export function CreateClient() {
               </button>
             </div>
             <div className="detail-art" style={{ marginBottom: 12 }}>
-              <img src={coverSrc(previewCard.cover)} width={1200} height={800} alt="卡片封面预览" />
+              <CardCover
+                card={previewCard}
+                relationship={form.relationship}
+                activity={form.activity}
+                relName={rel.name}
+              />
             </div>
             <h2 style={{ fontSize: 24, marginBottom: 8 }}>{previewCard.title}</h2>
             <p className="detail-question" style={{ marginBottom: 12 }}>
