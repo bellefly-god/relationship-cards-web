@@ -180,3 +180,16 @@ node scripts/make-og.mjs # 重新生成 OG 图
 - 交互测试 23/23 + 新增卡片专项 10/10 全通过。
 - 全站 20 次加载：0 控制台错误、0 死链、0 横向溢出、0 图片缺 alt、结构化数据全部可解析。
 - Lighthouse（本地生产构建）：首页 / 广场 / 详情 / 抽卡 四项均 无障碍 100、SEO 100、最佳实践 100。
+
+### 线上复核（2026-12-07）
+
+| 项目 | 结果 |
+| --- | --- |
+| 生产地址 | https://relationship-cards-web.vercel.app |
+| 部署 | Vercel Production，构建 20s，状态 Ready |
+| sitemap | 207 个 URL（199 张卡 + 8 个功能页） |
+| 首页文案 | 199 张 / 18 种关系，与数据一致 |
+| llms.txt | 199 张 / 18 种关系，与数据一致 |
+| 抽查卡片页 | 5 个抽样全部 200，canonical 指向自身 |
+| 结构化数据 | CreativeWork / BreadcrumbList / Organization / WebSite 均可解析 |
+| 交互测试（线上） | 23/23 通过，0 JS 运行时错误 |
