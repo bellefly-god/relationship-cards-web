@@ -52,9 +52,26 @@ await page.waitForTimeout(600);
 const countText = await page.locator("p.muted").first().innerText();
 ok("广场搜索", /共\s*[1-9]\d*\s*张/.test(countText), countText);
 await page.getByRole("button", { name: "重置" }).click();
-await page.waitForTimeout(400);
-await page.locator(".pagination .page-btn").nth(2).click();
-await page.waitForTimeout(500);
+// 等重置真的生效（搜索框清空）再点页码，冷启动时 React 还没重渲染会点空
+await page
+  .waitForFunction(
+    () => {
+      const el = document.querySelector(
+        'input[placeholder="搜索卡片名称、作者或关键词"]',
+      );
+      return el && el.value === "";
+    },
+    null,
+    { timeout: 6000 },
+  )
+  .catch(() => {});
+await page.waitForTimeout(300);
+await page
+  .locator(".pagination .page-btn")
+  .filter({ hasText: /^02$/ })
+  .first()
+  .click();
+await page.waitForURL(/page=2/, { timeout: 8000 }).catch(() => {});
 ok("广场分页", page.url().includes("page=2"), page.url().split("?")[1] || "");
 await page.screenshot({ path: path.join(OUT, "4-plaza.png"), fullPage: true });
 
