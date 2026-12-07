@@ -7,9 +7,9 @@ import { ACTIVITIES, RELATIONSHIPS } from "@/lib/relationships";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "卡片广场 · 21 张公开关系话题卡",
+  title: `卡片广场 · ${CARDS.length} 张公开关系话题卡`,
   description:
-    "浏览全部 21 张公开关系话题卡：情侣、朋友、家人、室友、同事等 15 种关系，问答、默契、挑战、回忆、表达、选择 6 种互动类型。按关系筛选，或搜索关键词找到今天想聊的问题。",
+    `浏览全部 ${CARDS.length} 张公开关系话题卡：情侣、夫妻、朋友、家人、室友、同事等 ${RELATIONSHIPS.length} 种关系，问答、默契、挑战、回忆、表达、选择 ${ACTIVITIES.length} 种互动类型。按关系筛选，或搜索关键词找到今天想聊的问题。`,
   path: "/plaza",
   keywords: ["卡片广场", "关系话题卡", "情侣问题", "朋友话题", "聊天卡片"],
 });
@@ -88,7 +88,7 @@ export default async function PlazaPage({
             "@type": "CollectionPage",
             name: "卡片广场",
             url: "https://relationship-cards-web.vercel.app/plaza",
-            description: "21 张公开关系话题卡，覆盖 15 种关系与 6 种互动类型。",
+            description: `${CARDS.length} 张公开关系话题卡，覆盖 ${RELATIONSHIPS.length} 种关系与 ${ACTIVITIES.length} 种互动类型。`,
             inLanguage: "zh-CN",
             isPartOf: { "@id": "https://relationship-cards-web.vercel.app/#website" },
           },

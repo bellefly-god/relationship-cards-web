@@ -1,4 +1,5 @@
 import type { ActivityId, RelationshipId } from "./relationships";
+import extraCards from "../data/cards-import.json";
 
 export type Card = {
   slug: string;
@@ -18,7 +19,7 @@ export type Card = {
   visibility?: "public" | "private";
 };
 
-export const CARDS: Card[] = [
+const BASE_CARDS: Card[] = [
   {
     slug: "ru-guo-ke-yi-zai-jian-yi-ci",
     number: "001",
@@ -356,6 +357,8 @@ export const CARDS: Card[] = [
     scene: "适合异地、久未联系，或者想认真回一封信的时候。",
   },
 ];
+
+export const CARDS: Card[] = [...BASE_CARDS, ...(extraCards as Card[])];
 
 export const cardBySlug = (slug: string) => CARDS.find((c) => c.slug === slug);
 

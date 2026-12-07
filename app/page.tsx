@@ -4,13 +4,13 @@ import { CardTile } from "@/components/CardTile";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { featuredCards, CARDS } from "@/lib/cards";
-import { RELATIONSHIPS, TINT_CLASS } from "@/lib/relationships";
+import { ACTIVITIES, RELATIONSHIPS, TINT_CLASS } from "@/lib/relationships";
 import { buildMetadata, itemListJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "关系互动卡 · 免费中文关系话题卡｜抽一张卡，靠近一点点",
   description:
-    "关系互动卡是免费的中文关系话题卡工具：21 张公开卡片，覆盖情侣、朋友、家人、室友、同事等 15 种关系。抽一张卡，和对方轮流回答，为平常的一天多留一点温度。",
+    `关系互动卡是免费的中文关系话题卡工具：${CARDS.length} 张公开卡片，覆盖情侣、夫妻、朋友、家人、室友、同事等 ${RELATIONSHIPS.length} 种关系。抽一张卡，和对方轮流回答，为平常的一天多留一点温度。`,
   path: "/",
   keywords: [
     "关系互动卡",
@@ -198,7 +198,7 @@ export default function HomePage() {
               <h2 id="what-is">关系互动卡是什么？</h2>
               <p>
                 关系互动卡是一个免费的中文关系话题卡工具。它把「不知道聊什么」变成一次有结构的对话：你先选择关系（情侣、朋友、家人、室友、同事等
-                15 种），再选择互动类型（问答、默契、挑战、回忆、表达、选择），系统随机给出一张卡片，上面有一个问题和一段互动说明。两个人轮流回答，听完对方再交换。
+                {RELATIONSHIPS.length} 种），再选择互动类型（问答、默契、挑战、回忆、表达、选择），系统随机给出一张卡片，上面有一个问题和一段互动说明。两个人轮流回答，听完对方再交换。
               </p>
               <p style={{ marginTop: 10 }}>
                 不需要注册，不保存聊天记录，也不建立永久关系空间。收藏、草稿和个人资料只存在你自己的浏览器里。
@@ -214,10 +214,10 @@ export default function HomePage() {
             </div>
             <div className="answer-facts">
               <span>
-                <b>21</b> 张公开卡片
+                <b>{CARDS.length}</b> 张公开卡片
               </span>
               <span>
-                <b>15</b> 种关系
+                <b>{RELATIONSHIPS.length}</b> 种关系
               </span>
               <span>
                 <b>6</b> 种互动类型
@@ -245,7 +245,7 @@ export default function HomePage() {
             name: "关系互动卡",
             url: "https://relationship-cards-web.vercel.app/",
             description:
-              "免费的中文关系话题卡工具，提供 21 张公开卡片，覆盖 15 种关系与 6 种互动类型。",
+              `免费的中文关系话题卡工具，提供 ${CARDS.length} 张公开卡片，覆盖 ${RELATIONSHIPS.length} 种关系与 ${ACTIVITIES.length} 种互动类型。`,
             inLanguage: "zh-CN",
             isPartOf: { "@id": "https://relationship-cards-web.vercel.app/#website" },
             about: { "@type": "Thing", name: "关系话题卡片" },

@@ -50,7 +50,7 @@ await page.goto(BASE + "/plaza", { waitUntil: "networkidle" });
 await page.getByPlaceholder("搜索卡片名称、作者或关键词").fill("室友");
 await page.waitForTimeout(600);
 const countText = await page.locator("p.muted").first().innerText();
-ok("广场搜索", /共\s*1\s*张/.test(countText), countText);
+ok("广场搜索", /共\s*[1-9]\d*\s*张/.test(countText), countText);
 await page.getByRole("button", { name: "重置" }).click();
 await page.waitForTimeout(400);
 await page.locator(".pagination .page-btn").nth(2).click();

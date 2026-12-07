@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { CARDS } from "@/lib/cards";
+import { RELATIONSHIPS } from "@/lib/relationships";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "关于关系互动卡 · 我们为什么做这套卡片",
   description:
-    "关系互动卡是一个独立的中文关系话题卡项目：21 张公开卡片、15 种关系、不注册、不保存回答。这里说明我们的设计原则、数据政策和联系方式。",
+    `关系互动卡是一个独立的中文关系话题卡项目：${CARDS.length} 张公开卡片、${RELATIONSHIPS.length} 种关系、不注册、不保存回答。这里说明我们的设计原则、数据政策和联系方式。`,
   path: "/about",
   keywords: ["关于关系互动卡", "关系卡片项目", "话题卡设计"],
 });
@@ -36,7 +37,9 @@ export default function AboutPage() {
         <h2>现在有什么</h2>
         <ul>
           <li>{CARDS.length} 张公开卡片，每张包含一个问题、互动说明和追问句。</li>
-          <li>15 种关系：情侣、朋友、同学、家人、室友、同事、闺蜜、挚友、兄弟姐妹、亲子、队友、搭档、笔友、邻居、新朋友。</li>
+          <li>
+            {RELATIONSHIPS.length} 种关系：{RELATIONSHIPS.map((r) => r.name).join("、")}。
+          </li>
           <li>6 种互动类型：问答、默契、挑战、回忆、表达、选择。</li>
           <li>随机抽卡、按关系与类型筛选、自定义创建、收藏与草稿、双人轮流回答。</li>
         </ul>

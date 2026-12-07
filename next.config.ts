@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // 静态页面数量较多时降低构建并发，避免沙箱环境下 worker 通信失败
+    cpus: 2,
+  },
   poweredByHeader: false,
   compress: true,
   images: {

@@ -59,6 +59,21 @@ export function PlazaClient({ cards, initial }: Props) {
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, totalPages);
+
+  // 卡片数量增长后页码会很多，只保留首尾与当前页附近，其余折叠
+  const pageList = useMemo<(number | "gap")[]>(() => {
+    if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
+    const keep = new Set([1, totalPages, current, current - 1, current + 1]);
+    const sorted = [...keep].filter((n) => n >= 1 && n <= totalPages).sort((a, b) => a - b);
+    const out: (number | "gap")[] = [];
+    let prev = 0;
+    for (const n of sorted) {
+      if (prev && n - prev > 1) out.push("gap");
+      out.push(n);
+      prev = n;
+    }
+    return out;
+  }, [totalPages, current]);
   const visible = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
 
   useEffect(() => {
@@ -212,11 +227,14 @@ export function PlazaClient({ cards, initial }: Props) {
       </p>
 
       {visible.length > 0 ? (
-        <div className="card-grid">
-          {visible.map((card, i) => (
-            <CardTile key={card.slug} card={card} priority={i < 3} />
-          ))}
-        </div>
+        <>
+          <h2 className="sr-only">卡片列表</h2>
+          <div className="card-grid">
+            {visible.map((card, i) => (
+              <CardTile key={card.slug} card={card} priority={i < 3} />
+            ))}
+          </div>
+        </>
       ) : (
         <div className="empty">
           <Icon name="search" size={26} />
@@ -244,17 +262,26 @@ export function PlazaClient({ cards, initial }: Props) {
           >
             <Icon name="left" size={14} />
           </button>
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-            <button
-              key={n}
-              type="button"
-              className="page-btn"
-              aria-current={n === current ? "page" : undefined}
-              onClick={() => setPage(n)}
-            >
-              {String(n).padStart(2, "0")}
-            </button>
-          ))}
+          {pageList.map((n, i) =>
+            n === "gap" ? (
+              <span key={`gap-${i}`} className="page-gap" aria-hidden="true">
+                …
+              </span>
+            ) : (
+              <button
+                key={n}
+                type="button"
+                className="page-btn"
+                aria-current={n === current ? "page" : undefined}
+                onClick={() => setPage(n)}
+              >
+                {String(n).padStart(2, "0")}
+              </button>
+            ),
+          )}
+          <span className="page-status" aria-live="polite">
+            {current} / {totalPages}
+          </span>
           <button
             type="button"
             className="page-btn"
