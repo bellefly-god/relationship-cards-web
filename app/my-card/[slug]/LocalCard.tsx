@@ -80,6 +80,7 @@ export function LocalCard({ slug }: { slug: string }) {
               activity={card.activity}
               relName={rel.name}
               priority
+              label="none"
             />
           </div>
 

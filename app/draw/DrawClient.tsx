@@ -257,6 +257,7 @@ export function DrawClient() {
                 relationship={picked.relationship}
                 activity={picked.activity}
                 relName={relationshipMap[picked.relationship].name}
+                label="none"
               />
             </div>
           )}

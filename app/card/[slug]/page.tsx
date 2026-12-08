@@ -108,6 +108,7 @@ export default async function CardPage({ params }: Params) {
                 activity={card.activity}
                 relName={rel.name}
                 priority
+                label="none"
               />
             </div>
 

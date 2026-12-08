@@ -103,16 +103,36 @@ const chainBlock = await page.locator(".chain-block").count();
 const nextTitle = await page.locator(".chain-next h3").innerText().catch(() => "");
 ok("卡片页出现系列追问", chainBlock === 1 && nextTitle.length > 0, nextTitle);
 
-// 9. 封面：关系图按关系不同、且不是图片
-const coverSvg = await page.locator(".detail-art svg").count();
-const coverMark = await page.locator(".detail-art svg [aria-label]").count();
-ok("详情页封面为关系图 SVG", coverSvg === 1, coverSvg ? "已渲染" : "未渲染");
+// 9. 封面：有插画底图的关系走图片版式，其余回退内联 SVG
+await page.goto(BASE + "/card/jin-tian-de-xin-dong-shun-jian", { waitUntil: "networkidle" });
+await page.waitForTimeout(500);
+const artImg = page.locator(".detail-art .cover-art img").first();
+const artCount = await page.locator(".detail-art .cover-art img").count();
+const artOk = artCount
+  ? await artImg.evaluate((el) => el.complete && el.naturalWidth > 0)
+  : false;
+ok("情侣卡封面为插画底图", artCount === 1 && artOk, artCount ? (artOk ? "已加载" : "图片加载失败") : "未渲染");
+
+await page.goto(BASE + "/card/xiang-shi-qi-ji", { waitUntil: "networkidle" });
+await page.waitForTimeout(400);
+const svgCover = await page.locator(".detail-art svg").count();
+ok("无底图关系回退 SVG", svgCover === 1, svgCover ? "已渲染" : "未渲染");
 
 await page.goto(BASE + "/plaza", { waitUntil: "networkidle" });
-await page.waitForTimeout(400);
+await page.waitForTimeout(600);
 const tileSvgs = await page.locator(".card-tile .card-cover svg").count();
 const tileImgs = await page.locator(".card-tile .card-cover img").count();
-ok("广场封面为内联 SVG", tileSvgs > 0 && tileImgs === 0, `svg ${tileSvgs} / img ${tileImgs}`);
+const tileImgOk = tileImgs
+  ? await page
+      .locator(".card-tile .card-cover .cover-art img")
+      .first()
+      .evaluate((el) => el.complete && el.naturalWidth > 0)
+  : false;
+ok(
+  "广场封面两种版式并存",
+  tileSvgs > 0 && tileImgs > 0 && tileImgOk,
+  `svg ${tileSvgs} / img ${tileImgs} / 图片${tileImgOk ? "已加载" : "未加载"}`,
+);
 
 ok("无 JS 错误", errors.length === 0, errors.slice(0, 2).join(" | "));
 await browser.close();

@@ -1,5 +1,6 @@
 import type { Card } from "@/lib/cards";
 import type { ActivityId, RelationshipId } from "@/lib/relationships";
+import { artCrop, artOf, artSrcSet } from "@/lib/covers";
 
 /**
  * 关系封面：按关系类型画一套「人物关系图」，叠加编号、关系/类型与标题。
@@ -421,9 +422,19 @@ type Props = {
   relName: string;
   className?: string;
   priority?: boolean;
+  /** full: 编号+标题+关系类型；number: 只留编号；none: 不放文字（外部已有） */
+  label?: "full" | "number" | "none";
 };
 
-export function CardCover({ card, relationship, activity, relName, className, priority }: Props) {
+export function CardCover({
+  card,
+  relationship,
+  activity,
+  relName,
+  className,
+  priority,
+  label: labelMode = "number",
+}: Props) {
   const label = `${relName}${ACTIVITY_LABEL[activity]}卡片封面：人物关系图`;
 
   // 用户上传的封面优先
@@ -438,6 +449,58 @@ export function CardCover({ card, relationship, activity, relName, className, pr
         loading={priority ? "eager" : "lazy"}
         decoding={priority ? "sync" : "async"}
       />
+    );
+  }
+
+  // 有插画底图的关系：全幅插画 + 底部渐隐 + 文字
+  const art = artOf(relationship);
+  if (art) {
+    const crop = artCrop(card.slug);
+    const transform = `${crop.flip ? "scaleX(-1) " : ""}scale(${crop.zoom})`;
+
+    return (
+      <div
+        className={`cover-art${labelMode === "full" ? " is-full" : ""}${
+          labelMode === "none" ? " is-plain" : ""
+        } ${className ?? ""}`}
+      >
+        <img
+          src={`/images/art/${art}.webp`}
+          srcSet={artSrcSet(art)}
+          sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 420px"
+          width={1200}
+          height={800}
+          alt={label}
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
+          fetchPriority={priority ? "high" : undefined}
+          style={
+            {
+              objectPosition: `${crop.x}% ${crop.y}%`,
+              "--cover-t": transform,
+            } as React.CSSProperties
+          }
+        />
+        <span
+          className="cover-tint"
+          aria-hidden="true"
+          style={{ background: TINT[TINT_OF_REL[relationship] ?? "cream"].wash }}
+        />
+        <span className="cover-veil" aria-hidden="true" />
+        {labelMode !== "none" && (
+          <span className="cover-txt">
+            <span className="cover-no">CARD / {card.number}</span>
+            {labelMode === "full" && (
+              <>
+                <span className="cover-title">{card.title}</span>
+                <span className="cover-meta">
+                  {relName} · {ACTIVITY_LABEL[activity]}
+                </span>
+              </>
+            )}
+          </span>
+        )}
+      </div>
     );
   }
 

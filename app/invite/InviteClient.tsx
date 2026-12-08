@@ -61,6 +61,7 @@ export function InviteClient() {
               activity={card.activity}
               relName={relationshipMap[card.relationship].name}
               priority
+              label="none"
             />
           </div>
           <span className="eyebrow">本次要聊的卡片</span>

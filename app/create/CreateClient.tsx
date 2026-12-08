@@ -369,6 +369,7 @@ export function CreateClient() {
                     relationship={form.relationship}
                     activity={form.activity}
                     relName={rel.name}
+                    label="none"
                   />
                 </div>
                 <div className="cover-picker-body">
@@ -463,6 +464,7 @@ export function CreateClient() {
                   relationship={form.relationship}
                   activity={form.activity}
                   relName={rel.name}
+                  label="none"
                 />
               </div>
               <span className="eyebrow">A QUESTION FOR TWO · 给彼此的问题</span>
@@ -534,6 +536,7 @@ export function CreateClient() {
                 relationship={form.relationship}
                 activity={form.activity}
                 relName={rel.name}
+                label="none"
               />
             </div>
             <h2 style={{ fontSize: 24, marginBottom: 8 }}>{previewCard.title}</h2>

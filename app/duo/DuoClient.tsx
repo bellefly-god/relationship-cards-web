@@ -130,6 +130,7 @@ export function DuoClient() {
                     activity={card.activity}
                     relName={rel.name}
                     priority
+                    label="none"
                   />
                 </div>
                 <div className="tag-row">
