@@ -385,7 +385,8 @@ export function CardCover({
   const art = artOf(relationship);
   if (art) {
     const crop = artCrop(card.slug);
-    const transform = `${crop.flip ? "scaleX(-1) " : ""}scale(${crop.zoom})`;
+    // 真实裁切：图片放大到 zoom 倍，再按焦点偏移，超出部分由容器裁掉
+    const over = (crop.zoom - 1) * 100;
 
     return (
       <div
@@ -405,8 +406,11 @@ export function CardCover({
           fetchPriority={priority ? "high" : undefined}
           style={
             {
-              objectPosition: `${crop.x}% ${crop.y}%`,
-              "--cover-t": transform,
+              width: `${crop.zoom * 100}%`,
+              height: `${crop.zoom * 100}%`,
+              left: `${(-over * crop.x) / 100}%`,
+              top: `${(-over * crop.y) / 100}%`,
+              "--cover-t": crop.flip ? "scaleX(-1)" : "none",
             } as React.CSSProperties
           }
         />

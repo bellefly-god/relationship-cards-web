@@ -50,9 +50,10 @@ export function artCrop(slug: string): ArtCrop {
   }
   h >>>= 0;
 
-  const xs = [22, 36, 50, 64, 78];
-  const ys = [28, 40, 52, 64, 76];
-  const zooms = [1.08, 1.22, 1.36, 1.5];
+  // 景别分三档：全景 1.0、中景 1.4、特写 1.85，再叠裁切焦点与翻转
+  const xs = [0, 20, 40, 60, 80, 100];
+  const ys = [0, 25, 50, 75, 100];
+  const zooms = [1, 1.4, 1.85];
 
   return {
     x: xs[h % xs.length],
