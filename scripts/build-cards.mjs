@@ -4,10 +4,9 @@ import path from "node:path";
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, "data/src");
 const RELATIONSHIPS = [
-  "couple", "dating", "spouse", "friends", "classmates", "family",
-  "roommates", "colleagues", "close-friends", "best-friends", "siblings",
-  "parent-child", "teammates", "partner", "travel-buddies", "pen-pals",
-  "neighbors", "new-friends",
+  "couple", "dating", "spouse", "family", "parent-child", "siblings",
+  "friends", "new-friends", "best-friends", "classmates", "roommates",
+  "colleagues", "travel-buddies",
 ];
 const ACTIVITIES = ["qna", "bond", "challenge", "memory", "expression", "choice"];
 
@@ -15,7 +14,6 @@ const AUTHOR_POOL = {
   couple: ["小柚子", "阿诚"],
   dating: ["小柚子", "椰椰"],
   spouse: ["春禾", "小满"],
-  "close-friends": ["椰椰", "晚晴"],
   friends: ["阿诚", "春禾"],
   "best-friends": ["阿诚", "小满"],
   classmates: ["晚晴", "椰椰"],

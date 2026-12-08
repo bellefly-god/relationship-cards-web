@@ -7,10 +7,10 @@
 | 做法 | 素材量 | 问题 |
 | --- | --- | --- |
 | 每张卡一张图 | 217 张 | 风格必漂、审图工作量爆炸、以后加卡被图片卡住 |
-| **每个关系一张（推荐）** | **18 张** | 风格可控、扩展不受限，靠构图参数出差异 |
+| **每个关系一张（已采用）** | **13 张** | 风格可控、扩展不受限，靠构图参数出差异 |
 | 每个关系 3 张 | 54 张 | 组合数足够，仍能人工审到统一 |
 
-18 张 × 4 个角落 × 3 档尺寸 × 2 种翻转 ≈ 432 种构图，再叠加 18 种关系图与标题，217 张卡不会重样。
+13 张 × 5 档裁切焦点 × 4 档缩放 × 2 种翻转 ≈ 520 种构图，再叠加色调叠加，217 张卡不会重样。
 
 ## 二、技术规格（必须满足）
 
@@ -69,7 +69,7 @@ flat lighting, no harsh shadows, 3:2 aspect ratio
 
 中文理解：柔和水彩、绘本感、纸纹明显、颜色渗化、低饱和暖调、米白纸底、安静日常、平光。
 
-## 五、18 个关系的场景清单
+## 五、13 个关系的场景清单（已全部交付）
 
 每条都给英文 prompt，直接可用。**统一后缀**（接在每条后面）：
 
@@ -80,26 +80,23 @@ no people, no human figures, no text, no letters, no watermark,
 3:2 aspect ratio, generous empty space in the upper left
 ```
 
-| # | 关系 | 场景 | Prompt 主体 |
+| # | 关系 | 场景 | 状态 |
 | --- | --- | --- | --- |
-| 1 | 情侣 couple | 窗台两杯茶，两件毛衣搭在椅背上 | two cups of tea side by side on a wooden windowsill, two folded sweaters on a chair beside the window, one rust red and one oatmeal, cherry blossom branch outside |
-| 2 | 暧昧期 dating | 咖啡店桌角，两杯没喝完的咖啡，窗外下雨 | corner of a cafe table, two half-finished coffee cups, rain on the window, one hand resting near a cup |
-| 3 | 夫妻 spouse | 清晨厨房，两个杯子并排，砧板上切了一半的菜 | quiet morning kitchen, two mismatched mugs side by side, half-chopped vegetables on a wooden board |
-| 4 | 朋友 friends | 公园长椅，两个背包，树影 | a park bench with two canvas backpacks, dappled tree shadows, late afternoon |
-| 5 | 同学 classmates | 教室课桌，摊开的笔记本，窗外操场 | classroom desk with an open notebook and two pens, playground visible through the window |
-| 6 | 家人 family | 餐桌俯视，几副碗筷，一锅汤 | overhead view of a family dinner table, several bowls and chopsticks, a pot of soup in the center |
-| 7 | 室友 roommates | 宿舍一角，夜灯，晾着的衣服 | corner of a shared dorm room, a small night lamp, clothes drying on a rack, bunk bed edge |
-| 8 | 同事 colleagues | 办公室工位，两台显示器，便利贴 | office desk with two monitors, sticky notes, a small potted plant, empty chairs |
-| 9 | 闺蜜 close-friends | 床上摊开的零食和手机，揉皱的毯子 | bed with scattered snacks and a phone, a rumpled blanket, two soft pillows, warm lamp light |
-| 10 | 挚友 best-friends | 老照片散在桌上，两个旧杯子 | old photographs spread on a table, two worn teacups, a window with sheer curtains |
-| 11 | 兄弟姐妹 siblings | 老房子楼梯，两双鞋 | wooden staircase of an old house, two pairs of shoes left on the steps, afternoon light |
-| 12 | 亲子 parent-child | 儿童房散落的玩具，一大一小两双拖鞋 | child's room with scattered wooden toys, a pair of small slippers beside a pair of large ones, warm floor light |
-| 13 | 队友 teammates | 球场边的水瓶和毛巾，看台 | sideline of a sports court, water bottles and a towel on a bench, empty bleachers |
-| 14 | 搭档 partner | 工作台，两份稿纸，台灯 | shared work table, two stacks of drafts, a desk lamp casting warm light |
-| 15 | 旅伴 travel-buddies | 车站月台，两个行李箱 | train platform with two suitcases, a departing train window, morning haze |
-| 16 | 笔友 pen-pals | 书桌，信纸、钢笔、邮票 | writing desk with letter paper, a fountain pen, stamps and an envelope, soft window light |
-| 17 | 邻居 neighbors | 楼道，两扇门，一盆绿植 | apartment hallway with two doors facing each other, a potted plant between them |
-| 18 | 新朋友 new-friends | 聚会桌角，两只碰在一起的杯子 | corner of a gathering table, two glasses touching, blurred warm background |
+| 1 | 情侣 couple | 窗台两杯茶，两件毛衣搭在椅背上，窗外樱花 | 已交付 |
+| 2 | 暧昧期 dating | 咖啡店桌角，两杯没喝完的咖啡，窗上雨痕，一支花 | 已交付 |
+| 3 | 夫妻 spouse | 清晨厨房，两个不成对的杯子，砧板上切了一半的菜 | 已交付 |
+| 4 | 家人 family | 餐桌俯视，几副碗筷围着一锅冒热气的汤 | 已交付 |
+| 5 | 亲子 parent-child | 儿童房散落的木玩具，一大一小两双拖鞋 | 已交付 |
+| 6 | 兄弟姐妹 siblings | 老房子木楼梯，两双鞋留在台阶上 | 已交付 |
+| 7 | 朋友 friends | 公园长椅，两个帆布背包，树影斑驳 | 已交付 |
+| 8 | 新朋友 new-friends | 小桌两杯柠檬水、一盘点心、斜射的阳光 | 已交付 |
+| 9 | 挚友 best-friends | 老照片摊在木桌上，两个旧茶杯，纱帘滤光 | 已交付 |
+| 10 | 同学 classmates | 教室课桌，摊开的笔记本和两支笔，窗外操场 | 已交付 |
+| 11 | 室友 roommates | 宿舍一角，暖色小夜灯，晾着的衣服，上下铺边缘 | 已交付 |
+| 12 | 同事 colleagues | 工位两台显示器，便利贴，小绿植，两把对坐的椅子 | 已交付 |
+| 13 | 旅伴 travel-buddies | 车站月台，两个行李箱并排，车门开着 | 已交付 |
+
+原 18 条里的闺蜜、队友、搭档、笔友、邻居已按合并方案取消，对应卡片改归挚友 / 同事 / 朋友。
 
 ## 六、交付方式
 

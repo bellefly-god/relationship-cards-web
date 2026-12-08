@@ -53,7 +53,7 @@ export const CHAINS: Chain[] = [
     name: "没说出口的谢谢",
     en: "The Unsaid Thanks",
     blurb: "一件小事、一句迟到的谢谢，最后当场说出来。",
-    relationship: "close-friends",
+    relationship: "best-friends",
     steps: ["yi-zhi-mei-dao-xie-de-shi", "dang-shi-wei-shen-me-mei-shuo", "xian-zai-shuo-chu-lai"],
   },
   {

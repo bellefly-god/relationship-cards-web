@@ -32,7 +32,7 @@ p{font-size:17px;line-height:1.75;color:#6B5D52;max-width:26em}
     </div>
     <h1>抽一张卡，<br>靠近一点点。</h1>
     <p>用一个问题、一次挑战或一段回忆，为平常的一天多留一点温度。</p>
-    <div class="tags"><span class="tag">199 张公开卡片</span><span class="tag">18 种关系</span><span class="tag">免费 · 无需注册</span></div>
+    <div class="tags"><span class="tag">199 张公开卡片</span><span class="tag">13 种关系</span><span class="tag">免费 · 无需注册</span></div>
   </div>
   <div class="art">
     <img src="${img}" alt="">

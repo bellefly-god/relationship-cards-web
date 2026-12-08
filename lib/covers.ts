@@ -12,6 +12,18 @@ import type { RelationshipId } from "./relationships";
  */
 export const RELATION_ART: Partial<Record<RelationshipId, string>> = {
   couple: "couple",
+  dating: "dating",
+  spouse: "spouse",
+  family: "family",
+  "parent-child": "parent-child",
+  siblings: "siblings",
+  friends: "friends",
+  "new-friends": "new-friends",
+  "best-friends": "best-friends",
+  classmates: "classmates",
+  roommates: "roommates",
+  colleagues: "colleagues",
+  "travel-buddies": "travel-buddies",
 };
 
 export const artOf = (rel: RelationshipId): string | undefined => RELATION_ART[rel];
@@ -38,9 +50,9 @@ export function artCrop(slug: string): ArtCrop {
   }
   h >>>= 0;
 
-  const xs = [28, 36, 44, 52, 60, 68, 76];
-  const ys = [34, 42, 50, 58, 66];
-  const zooms = [1, 1.1, 1.2, 1.32];
+  const xs = [22, 36, 50, 64, 78];
+  const ys = [28, 40, 52, 64, 76];
+  const zooms = [1.08, 1.22, 1.36, 1.5];
 
   return {
     x: xs[h % xs.length],

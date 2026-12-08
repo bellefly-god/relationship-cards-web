@@ -743,9 +743,24 @@ button.tag {
   letter-spacing: 0.08em;
   color: #7a6858;
 }
-/* 只留编号时，渐隐压低到 30%，保住插画 */
+/* 只留编号时：不铺渐隐，插画完整；编号做成小标签 */
 .cover-art:not(.is-full) .cover-veil {
-  height: 30%;
+  display: none;
+}
+.cover-art:not(.is-full) .cover-txt {
+  left: 10px;
+  right: auto;
+  bottom: 10px;
+}
+.cover-art:not(.is-full) .cover-no {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(255, 252, 245, 0.88);
+  backdrop-filter: blur(3px);
+  font-size: clamp(8px, 2.2cqw, 11px);
+  letter-spacing: 0.16em;
+  color: #8a7768;
 }
 /* 完全不放文字时，只留一层薄雾柔化底边 */
 .cover-art.is-plain .cover-veil {

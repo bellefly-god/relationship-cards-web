@@ -187,18 +187,6 @@ function Topology({ rel, tint }: { rel: RelationshipId; tint: { wash: string; in
         </>
       );
 
-    case "close-friends":
-      return (
-        <>
-          <circle cx={532} cy={344} r={74} fill={tint.wash} opacity={0.55} />
-          <circle cx={668} cy={344} r={74} fill={tint.wash} opacity={0.55} />
-          <circle cx={532} cy={344} r={74} fill="none" stroke={c} strokeWidth={1.6} opacity={0.6} />
-          <circle cx={668} cy={344} r={74} fill="none" stroke={c} strokeWidth={1.6} opacity={0.6} />
-          {P(532, 344, 28)}
-          {P(668, 344, 28)}
-        </>
-      );
-
     case "best-friends":
       return (
         <>
@@ -232,35 +220,6 @@ function Topology({ rel, tint }: { rel: RelationshipId; tint: { wash: string; in
         </>
       );
 
-    case "teammates":
-      return (
-        <>
-          <Link d="M 600 296 L 512 382" tint={c} />
-          <Link d="M 600 296 L 688 382" tint={c} />
-          <Link d="M 512 382 L 688 382" tint={c} />
-          <path d="M 792 250 L 792 330" stroke={c} strokeWidth={2} opacity={0.7} />
-          <path d="M 792 250 L 830 264 L 792 278 Z" fill={c} opacity={0.4} />
-          {P(600, 266, 27)}
-          {P(508, 404, 25)}
-          {P(692, 404, 25)}
-        </>
-      );
-
-    case "partner":
-      return (
-        <>
-          <path
-            d="M 556 344 C 556 296 644 296 644 344 C 644 392 556 392 556 344"
-            fill="none"
-            stroke={c}
-            strokeWidth={2.2}
-            opacity={0.8}
-          />
-          {P(486, 344, 29)}
-          {P(714, 344, 29)}
-        </>
-      );
-
     case "travel-buddies":
       return (
         <>
@@ -269,31 +228,6 @@ function Topology({ rel, tint }: { rel: RelationshipId; tint: { wash: string; in
           <circle cx={806} cy={252} r={7} fill={c} opacity={0.55} />
           {P(452, 372, 30)}
           {P(648, 372, 30)}
-        </>
-      );
-
-    case "pen-pals":
-      return (
-        <>
-          <Link d="M 432 336 C 500 236 700 236 768 336" tint={c} dashed />
-          <path d="M 578 268 L 640 250 L 604 300 Z" fill={c} opacity={0.4} />
-          {P(406, 372, 28)}
-          {P(794, 372, 28)}
-        </>
-      );
-
-    case "neighbors":
-      return (
-        <>
-          <g fill="none" stroke={c} strokeWidth={2} opacity={0.7}>
-            <path d="M 396 306 L 468 254 L 540 306" />
-            <path d="M 660 306 L 732 254 L 804 306" />
-            <rect x={396} y={306} width={144} height={94} />
-            <rect x={660} y={306} width={144} height={94} />
-          </g>
-          <Link d="M 540 400 L 660 400" tint={c} width={1.4} />
-          {P(468, 364, 20)}
-          {P(732, 364, 20)}
         </>
       );
 
@@ -386,15 +320,10 @@ const TINT_OF_REL: Record<RelationshipId, TintKey> = {
   family: "cream",
   roommates: "lilac",
   colleagues: "blue",
-  "close-friends": "pink",
   "best-friends": "green",
   siblings: "cream",
   "parent-child": "pink",
-  teammates: "blue",
-  partner: "green",
   "travel-buddies": "green",
-  "pen-pals": "lilac",
-  neighbors: "cream",
   "new-friends": "blue",
 };
 
