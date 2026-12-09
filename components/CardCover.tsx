@@ -1,6 +1,6 @@
 import type { Card } from "@/lib/cards";
 import type { ActivityId, RelationshipId } from "@/lib/relationships";
-import { artCrop, artOf, artSrcSet } from "@/lib/covers";
+import { artCrop, artOfCard, artSrcSet, coverVariant } from "@/lib/covers";
 
 /**
  * 关系封面：按关系类型画一套「人物关系图」，叠加编号、关系/类型与标题。
@@ -16,6 +16,16 @@ const TINT: Record<TintKey, { wash: string; ink: string; soft: string }> = {
   cream: { wash: "#f0e0c3", ink: "#b3945f", soft: "#f6ecd9" },
   lilac: { wash: "#e9e2ee", ink: "#9486a6", soft: "#f1ecf4" },
 };
+
+/** 五档色调：与关系色叠加，让同一张底图在不同卡上呈现不同气氛 */
+const TONE_FILTER = [
+  "none",
+  "sepia(0.24) saturate(0.92) brightness(1.03)",
+  "saturate(0.68) hue-rotate(-12deg) contrast(0.96)",
+  "sepia(0.12) hue-rotate(18deg) saturate(0.86)",
+  "sepia(0.18) hue-rotate(-26deg) saturate(0.78)",
+];
+const TONE_WASH = ["#f4e8dc", "#f0e0c3", "#dfe9e8", "#e8e0ef", "#e3ebd9"];
 
 const INK = "#5b4a3f";
 const PAPER = "#fffcf5";
@@ -381,18 +391,20 @@ export function CardCover({
     );
   }
 
-  // 有插画底图的关系：全幅插画 + 底部渐隐 + 文字
-  const art = artOf(relationship);
+  // 有插画底图的关系：关系族图池 + 裁切/色调/版式变体 + 渐隐文字
+  const art = artOfCard(card.slug, relationship);
   if (art) {
     const crop = artCrop(card.slug);
+    const variant = coverVariant(card.slug);
     // 真实裁切：图片放大到 zoom 倍，再按焦点偏移，超出部分由容器裁掉
     const over = (crop.zoom - 1) * 100;
+    const relWash = TINT[TINT_OF_REL[relationship] ?? "cream"].wash;
 
     return (
       <div
-        className={`cover-art${labelMode === "full" ? " is-full" : ""}${
-          labelMode === "none" ? " is-plain" : ""
-        } ${className ?? ""}`}
+        className={`cover-art tone-${variant.tone} shape-${variant.shape} veil-${variant.veil}${
+          labelMode === "full" ? " is-full" : ""
+        }${labelMode === "none" ? " is-plain" : ""} ${className ?? ""}`}
       >
         <img
           src={`/images/art/${art}.webp`}
@@ -410,14 +422,18 @@ export function CardCover({
               height: `${crop.zoom * 100}%`,
               left: `${(-over * crop.x) / 100}%`,
               top: `${(-over * crop.y) / 100}%`,
+              filter: TONE_FILTER[variant.tone],
               "--cover-t": crop.flip ? "scaleX(-1)" : "none",
             } as React.CSSProperties
           }
         />
+        <span className="cover-shape" aria-hidden="true" />
         <span
           className="cover-tint"
           aria-hidden="true"
-          style={{ background: TINT[TINT_OF_REL[relationship] ?? "cream"].wash }}
+          style={{
+            background: `linear-gradient(135deg, ${relWash} 0%, ${relWash} 45%, ${TONE_WASH[variant.tone]} 100%)`,
+          }}
         />
         <span className="cover-veil" aria-hidden="true" />
         {labelMode !== "none" && (
